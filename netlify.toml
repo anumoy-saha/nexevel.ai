@@ -1,0 +1,19 @@
+# netlify.toml — repo root
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"   # bundles @supabase/supabase-js + shared modules
+
+# Serve deployed apps by subdomain on every request.
+[[edge_functions]]
+  path = "/*"
+  function = "serve-app"
+
+# SPA fallback for the main app (function/edge routes take precedence).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
